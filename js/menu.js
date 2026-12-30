@@ -138,6 +138,7 @@
       this.settle(); this.sync();
       const old = this.shown, order = (v) => (v === 'title' ? 0 : v === 'main' ? 1 : 2), arriving = this.layer.hidden || this.layer.inert;
       this.layer.hidden = false; this.layer.inert = false;
+      this.layer.classList.toggle('reading', order(id) === 2); // on a phone these screens take more of the height, see menu.css and stage.js
       next.hidden = false; next.inert = false; this.shown = next;
       if (old && old !== next) old.inert = true;
       if (this.lit && this.lit !== id) { this.call('highlight', this.litKind, -1); this.lit = null; }

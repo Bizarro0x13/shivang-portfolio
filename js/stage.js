@@ -231,13 +231,13 @@
 
     playIntro(dt) {
       this.introTime += dt;
-      const t = clamp(this.introTime / INTRO, 0, 1), k = t * t * t * (t * (t * 6 - 15) + 10), c = this.camera, tall = innerWidth < innerHeight;
-      const x = clamp(this.engine.ball.x, -11.5, 11.5), mix = (a, b, q) => a + (b - a) * q;
+      const t = clamp(this.introTime / INTRO, 0, 1), k = t * t * t * (t * (t * 6 - 15) + 10), c = this.camera, tall = innerWidth < innerHeight, phone = innerWidth / innerHeight < 0.65; // ends where followPlay in main.js begins
+      const x = clamp(this.engine.ball.x + (phone ? this.engine.direction(this.engine.offense) * 3.5 : 0), -11.5, 11.5), mix = (a, b, q) => a + (b - a) * q;
       // Low and wide across the tip-off, then a crane up to the broadcast seat. Height leads, so it clears the players.
       const up = smooth(t * 1.35);
-      c.position.set(mix(x + 2.4 - t * 0.8, x * (tall ? 0.96 : 0.8), k), mix(1.5, 8.6, up * 0.35 + k * 0.65), mix(tall ? 6.8 : 5.4, 16.6, k));
-      c.lookAt(this.look.set(x * mix(1, tall ? 0.98 : 0.87, k), mix(1.35, 1.1, k), mix(0, -0.5, k)));
-      this.lens(mix(tall ? 58 : 44, tall ? 52 : 37, k), 0, mix(0, tall ? 0.04 : -0.02, k));
+      c.position.set(mix(x + 2.4 - t * 0.8, x * (tall ? 0.96 : 0.8), k), mix(1.5, phone ? 16 : 8.6, up * 0.35 + k * 0.65), mix(tall ? 6.8 : 5.4, phone ? 13.5 : 16.6, k));
+      c.lookAt(this.look.set(x * mix(1, tall ? 0.98 : 0.87, k), mix(1.35, 1.1, k), mix(0, phone ? 0.4 : -0.5, k)));
+      this.lens(mix(tall ? 58 : 44, phone ? 57 : tall ? 52 : 37, k), 0, mix(0, tall ? 0.04 : -0.02, k));
       const lit = smooth(this.introTime / 0.6);
       this.arena.setLight(0.04 + 0.96 * lit, 0, 0.04 + 0.96 * smooth((this.introTime - 0.3) / 0.7));
       if (t < 1) return;
@@ -299,7 +299,7 @@
 
     /** Choose the free part of the screen, and the zoom (or distance) that fits the subject into it. */
     fit(g) {
-      const w = innerWidth, h = innerHeight, sideways = w <= 900 && h <= 500, narrow = w <= 900 && !sideways, partW = narrow ? 1 : sideways ? 0.42 : 0.5, partH = narrow ? 0.42 : 0.92;
+      const w = innerWidth, h = innerHeight, sideways = w <= 900 && h <= 500, narrow = w <= 900 && !sideways, partW = narrow ? 1 : sideways ? 0.42 : 0.5, layer = narrow && document.querySelector('.layer:not([hidden])'), partH = narrow ? (layer ? layer.offsetTop / h : 0.42) : 0.92; // above the panel, wherever menu.css puts it
       g.x = narrow ? 0 : sideways ? -0.29 : -0.24; // a phone on its side has the menu on the left 58%
       g.y = narrow ? 0.5 - (partH / 2 + Math.min(0.03, 20 / h)) : 0.01;
       const across = g.w / partW / (w / h), need = Math.max(g.h / partH, across) / 2, d = g.p.distanceTo(g.l);

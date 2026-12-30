@@ -77,15 +77,17 @@
     let focusX = 0, punch = 0; const closeUp = new THREE.Vector3();
     function followPlay(dt, snap) {
       const tall = innerWidth < innerHeight, ease = (rate) => (snap ? 1 : 1 - Math.exp(-dt * rate));
-      focusX += (clamp(engine.ball.x, -11.5, 11.5) - focusX) * ease(2.6);
-      position.lerp(goal.set(focusX * (tall ? 0.96 : 0.84), 7.5, 15.4), ease(5));
-      target.lerp(goal.set(focusX * (tall ? 0.98 : 0.92), 1.15, -0.4), ease(5));
+      const phone = innerWidth / innerHeight < 0.65; // too narrow for the side seat: sit higher and wider, so that team mates and the basket are in view
+      const ahead = phone ? engine.direction(engine.offense) * 3.5 : 0; // towards the basket being attacked
+      focusX += (clamp(engine.ball.x + ahead, -11.5, 11.5) - focusX) * ease(phone ? 2 : 2.6);
+      position.lerp(goal.set(focusX * (tall ? 0.96 : 0.84), phone ? 16 : 7.5, phone ? 13.5 : 15.4), ease(5));
+      target.lerp(goal.set(focusX * (tall ? 0.98 : 0.92), 1.15, phone ? 0.4 : -0.4), ease(5));
       // Lean in on a dunk by the visitor's team, and ease back out.
       const star = engine.players.find((p) => p.team === 0 && p.action && p.action.type === 'dunk'), near = star && settings.get('motion') ? 1 : 0;
       punch += (near - punch) * (snap ? 1 : 1 - Math.exp(-dt * (near ? 5 : 2.2)));
       camera.position.copy(position); goal.copy(target);
       if (star) { closeUp.set(star.x, 1.9 + star.height * 0.6, star.z); }
-      goal.lerp(closeUp, punch * 0.6); camera.lookAt(goal); camera.fov = (tall ? 47 : 33) * (1 - punch * 0.42);
+      goal.lerp(closeUp, punch * 0.6); camera.lookAt(goal); camera.fov = (phone ? 57 : tall ? 47 : 33) * (1 - punch * 0.42);
       camera.setViewOffset(innerWidth, innerHeight, 0, (tall ? 0.04 : -0.02) * innerHeight, innerWidth, innerHeight);
       camera.updateMatrixWorld();
     }

@@ -274,12 +274,28 @@ kbd { padding: 3px 7px; border-radius: 4px; background: var(--raised); color: va
   .intro .plate { font-size: 21vw; } .plate.home { clip-path: polygon(0 0, 100% 0, 100% 44%, 0 56%); align-items: flex-start; padding-top: 24vh; } .plate.visitors { clip-path: polygon(0 55.8%, 100% 43.8%, 100% 100%, 0 100%); align-items: flex-end; padding-bottom: 24vh; }
 }
 @media (max-width: 900px) and (max-height: 730px) and (min-height: 501px) { .layer { top: auto; height: min(calc(100% - var(--bar)), 408px); } .about { display: none; } .list .item { height: 46px; } .brand { top: auto; bottom: 100%; margin: 0; } .screen { padding-top: 20px; } }
+/* Phones held upright: screens full of text get more of the height than the title and menu do. */
+@media (max-width: 600px) and (min-height: 501px) {
+  .layer.reading { top: 28%; height: auto; }
+  .body:has(.jobs) .lead { display: none; }
+  .jobs { margin-bottom: 14px; }
+  .totals { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+  .totals div { flex-direction: column; align-items: flex-start; gap: 3px; } .totals dt { width: auto; font-size: 13px; }
+  .detail { min-height: 0; padding: 10px 0; row-gap: 6px; } .detail h3 { font-size: 26px; } .detail p { max-height: 17vh; overflow-y: auto; font-size: 14px; }
+  .projects .body { flex: 1; padding-bottom: 12px; } .groups { gap: 10px; }
+  .chip { min-height: 44px; padding: 0 12px; font-size: 21px; } .stacks { gap: 14px; }
+}
+@media (max-width: 600px) and (max-height: 730px) and (min-height: 501px) { .layer.reading { top: 22%; } .screen { padding-top: 16px; } .detail p { max-height: 12vh; } }
 /* Phones on their side: back to a panel on the left. */
 @media (max-width: 900px) and (max-height: 500px) {
   .layer { top: 0; width: 58%; } .panel { padding: 12px 20px 0; } .slab, .band-clip, .title { clip-path: none; } .slab::after { clip-path: polygon(calc(100% - 5px) 0, 100% 0, 100% 100%, calc(100% - 5px) 100%); }
   .title .logo { display: none; } .title h1 { font-size: min(14vw, 25vh); } .title { padding-bottom: 18px; } .title .role { margin: 10px 0; font-size: 16px; }
   .main { overflow: hidden auto; } .brand, .about, .hints { display: none; } .list { margin-left: -20px; } .list .item { height: 44px; padding-left: 20px; font-size: 30px; }
   .detail { min-height: 0; } .detail p { display: none; }
+  .body:has(.jobs) .lead { display: none; }
+  .jobs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; margin-bottom: 12px; } .jobs .pick { min-height: 48px; padding: 0 5px; } .jobs .pick b { font-size: 12px; white-space: nowrap; }
+  .report { grid-template-columns: minmax(0, 1fr) 132px; gap: 10px; padding: 6px 10px; } .report-name strong { font-size: 22px; } .units { gap: 2px; } .units i { width: 8px; } .job { min-height: 0; }
+  .totals { gap: 10px; justify-content: space-between; margin-bottom: 10px; } .totals div { flex-direction: column; align-items: flex-start; gap: 3px; } .totals dd { font-size: 40px; } .totals dt { width: auto; font-size: 13px; }
   .card h2 { font-size: 20vh; } .card .item { height: 48px; font-size: 32px; } .final { margin: 12px 0; } .found { margin-bottom: 12px; }
 }
 @media (min-width: 901px) and (max-height: 740px) { .jobs + .job { min-height: 0; } .body:has(.jobs) .lead { display: none; } }
