@@ -1,0 +1,12 @@
+{
+  "name": "shivang-rawat-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A portfolio presented like a console basketball game",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "check": "node tools/check.js",
+    "test": "node tools/check.js && node tests/engine.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

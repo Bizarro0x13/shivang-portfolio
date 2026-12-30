@@ -1,0 +1,57 @@
+/* Tokens ------------------------------------------------------------------ */
+/*
+ * The colours come from data/colours.json: ink is the background, team the title and home team, plate the bar behind the
+ * selected item, mark what sits on that bar. js/start.js turns them into the variables --ink, --team and so on.
+ */
+:root {
+  /* Steps between background and text */
+  --hover: color-mix(in srgb, var(--ink), var(--text) 18%);
+  --edge: color-mix(in srgb, var(--ink), var(--text) 27%);
+  --edge-strong: color-mix(in srgb, var(--ink), var(--text) 45%);
+  --soft: color-mix(in srgb, var(--ink), var(--text) 86%);
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+/* Base -------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { height: 100%; background: var(--ink, #1A1013); }
+body { margin: 0; height: 100%; overflow: hidden; color: var(--text, #F4F1F0); font: 400 16px/1.6 var(--font); }
+h1, h2, h3, p, ul, dl, dd, fieldset, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+h2 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--edge-strong); }
+a:hover { text-decoration-color: currentColor; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#court { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* Controls ---------------------------------------------------------------- */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid transparent; border-radius: 8px; font: 500 16px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; touch-action: manipulation; }
+.button.primary { background: var(--text); color: var(--ink); }
+.button.primary:hover { background: var(--soft); }
+.button.secondary { background: var(--raised); border-color: var(--edge); color: var(--text); }
+.button.secondary:hover { background: var(--hover); }
+.button.small { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.text-button { background: none; border: 0; color: var(--muted); font: 500 15px/1 var(--font); min-height: 44px; padding: 0 8px; cursor: pointer; }
+.text-button:hover { color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.toggle { appearance: none; width: 42px; height: 24px; margin: 0; border-radius: 12px; background: var(--edge); position: relative; cursor: pointer; transition: background-color .15s; }
+.toggle::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.toggle:checked { background: var(--accent); }
+.toggle:checked::after { transform: translateX(18px); }
+input[type="range"] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* The logo in the colour of the text around it. Same drawing as assets/logo.svg; kept here so it also works when the page is opened from a folder. */
+.logo { display: block; aspect-ratio: 1; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cmask id='m'%3E%3Ccircle r='100' fill='%23fff'/%3E%3Cpath d='M14 3.66A31 31 0 1 0-14 3.66L-32 60H32Z'/%3E%3Cpath d='M0-110V-40M0 50V110' stroke='%23000' stroke-width='12'/%3E%3Ccircle cx='-140' r='86' fill='none' stroke='%23000' stroke-width='12'/%3E%3Ccircle cx='140' r='86' fill='none' stroke='%23000' stroke-width='12'/%3E%3C/mask%3E%3Ccircle r='100' fill='%23000' mask='url(%23m)'/%3E%3C/svg%3E"); }
+
+/* Shown in place of the site when a file in data/ cannot be read */
+.problem { position: fixed; inset: 0; z-index: 99; display: grid; align-content: center; gap: 16px; padding: 8vw; background: #1A1013; color: #F4F1F0; font: 400 18px/1.6 var(--font); }
+.problem h1 { font: 700 clamp(40px, 7vw, 72px)/1 var(--display); letter-spacing: 0; } .problem p { max-width: 60ch; }

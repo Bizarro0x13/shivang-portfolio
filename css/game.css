@@ -1,0 +1,41 @@
+/* Game -------------------------------------------------------------------- */
+#game { position: fixed; inset: 0; z-index: 4; pointer-events: none; user-select: none; -webkit-user-select: none; }
+#game button, #game a { pointer-events: auto; }
+.scoreboard { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; height: 48px; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--ink) 94%, transparent); border: 1px solid var(--line); font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 46px; font-variant-numeric: tabular-nums; }
+.scoreboard > * { padding: 0 14px; }
+.scoreboard > b { min-width: 56px; text-align: center; }
+.scoreboard .logo { width: 1.25em; }
+.scoreboard .home { background: var(--team); color: var(--on-team); }
+.scoreboard .away { background: var(--away); color: var(--on-away); }
+.scoreboard .clock { display: flex; gap: 12px; border: solid var(--line); border-width: 0 1px; font-size: 24px; }
+.scoreboard .clock b { min-width: 44px; text-align: center; }
+.scoreboard .clock i { min-width: 24px; font-style: normal; color: var(--accent-text); text-align: center; }
+.scoreboard .clock i.low { color: var(--alert); }
+#pause-button { position: absolute; top: 16px; right: max(16px, 3vw); }
+#call { color: #fff; position: absolute; top: 78px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; text-shadow: 0 1px 10px #000c; }
+#hint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 88%, transparent); color: var(--soft); font-size: 15px; text-align: center; }
+#you { position: absolute; left: 0; top: 0; padding: 1px 8px; border-radius: 5px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600; line-height: 20px; }
+#meter { position: absolute; left: 0; top: 0; width: 12px; height: 104px; border: 2px solid #000; border-radius: 7px; background: #000c; overflow: hidden; }
+#meter i { position: absolute; inset: 0; background: #fff; transform-origin: bottom; transform: scaleY(0); }
+#meter u { position: absolute; left: 0; right: 0; background: #37d67a; opacity: .92; }
+#meter.perfect i { background: #37d67a; } #meter.good i { background: #d9e2ec; } #meter.early i, #meter.late i { background: #ff7a7a; }
+#unlock { position: absolute; left: max(16px, 3vw); bottom: 18px; width: min(280px, calc(100vw - 32px)); display: grid; padding: 14px 16px; background: color-mix(in srgb, var(--surface) 96%, transparent); border: 1px solid var(--line); border-radius: 10px; }
+#unlock small { color: var(--muted); font-size: 14px; } #unlock strong { font-size: 18px; font-weight: 600; } #unlock a { font-size: 15px; padding: 4px 0; }
+#touch { display: none; }
+@media (max-width: 600px) {
+  .scoreboard { left: 12px; transform: none; font-size: 24px; } .scoreboard > * { padding: 0 9px; } .scoreboard > b { min-width: 40px; } .scoreboard .clock { font-size: 20px; gap: 6px; }
+  #pause-button { right: 12px; padding: 0 12px; }
+}
+@media (max-width: 380px) { .scoreboard { left: 8px; font-size: 22px; } .scoreboard > * { padding: 0 7px; } .scoreboard > b { min-width: 34px; } #pause-button { right: 8px; padding: 0 9px; } }
+@media (max-width: 1000px) and (pointer: fine) { #unlock { bottom: 68px; } }
+@media (pointer: coarse) {
+  #hint { display: none; }
+  #unlock { bottom: 190px; width: 210px; }
+  #touch { position: absolute; inset: auto 16px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+  #stick { pointer-events: auto; touch-action: none; position: relative; width: 132px; height: 132px; border-radius: 50%; background: #0009; border: 1px solid #ffffff59; }
+  #stick i { position: absolute; left: 41px; top: 41px; width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+  .pads { display: grid; grid-template-columns: auto auto; gap: 10px; align-items: end; justify-items: end; }
+  .pads button { touch-action: none; width: 72px; height: 72px; padding: 0; border-radius: 50%; border: 1px solid #ffffff59; background: #000b; color: #fff; font: 500 15px var(--font); }
+  .pads #pad-switch { grid-column: 1 / -1; width: 64px; height: 64px; font-size: 14px; }
+  .pads #pad-shoot { width: 88px; height: 88px; background: var(--accent); color: var(--on-accent); }
+}

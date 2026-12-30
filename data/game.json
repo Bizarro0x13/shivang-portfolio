@@ -1,0 +1,27 @@
+{
+  "start": { "colours": "imperial", "players": 5, "difficulty": "pro", "minutes": 3 },
+  "courtText": "SHIVANG RAWAT",
+  "boards": ["Python", "TypeScript", "JavaScript", "Rust", "C++", "C", "Solidity", "CSS"],
+  "home": {
+    "name": "You",
+    "short": "SR",
+    "players": [
+      { "name": "RAWAT", "number": 30 },
+      { "name": "FOUNDRY", "number": 7 },
+      { "name": "RUST", "number": 23 },
+      { "name": "SOLANA", "number": 11 },
+      { "name": "REACT", "number": 4 }
+    ]
+  },
+  "visitors": {
+    "name": "Away",
+    "short": "AWY",
+    "players": [
+      { "name": "REENTRY", "number": 13 },
+      { "name": "OVERFLOW", "number": 0 },
+      { "name": "FRONTRUN", "number": 8 },
+      { "name": "ORACLE", "number": 45 },
+      { "name": "ROUNDING", "number": 21 }
+    ]
+  }
+}

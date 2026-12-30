@@ -1,0 +1,326 @@
+{
+  "name": "Shivang Rawat",
+  "role": "Blockchain & AI Security and Agentic Engineer",
+  "summary": "I find high-severity vulnerabilities in DeFi and infrastructure protocols, and build on-chain and full-stack products and I Build AI Agentic infrastructure",
+  "email": "rawatshivang30@gmail.com",
+  "links": [
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/shivangrawat30/" },
+    { "name": "GitHub", "url": "https://github.com/ShivangRawat30" },
+    { "name": "X", "url": "https://x.com/shivangrawaat" },
+    { "name": "Resume", "url": "https://app.luminpdf.com/viewer/642c3a2a6853c4eac39b25e6" }
+  ],
+  "menu": [
+    { "id": "play", "label": "Play", "text": "Every basket you score brings up a project." },
+    { "id": "career", "label": "My Career", "text": "From internships to independent security audits." },
+    { "id": "projects", "label": "Projects", "text": "AI/ML, full-stack web and blockchain builds." },
+    { "id": "audits", "label": "Bounties", "text": "" },
+    { "id": "stack", "label": "Tech Stack", "text": "Languages, frameworks and tools I work with." },
+    { "id": "contact", "label": "Contact", "text": "Email, profiles, writing and a message form." }
+  ],
+  "career": [
+    {
+      "role": "AI Security Engineer",
+      "company": "Independent",
+      "dates": "Jan 2025 to now",
+      "points": [
+        "Used a multi-agent AI workflow to find 60+ confirmed security bugs in decentralized financial systems, protecting $100M+ in user funds.",
+        "Earned $20k+ in bug bounties for bugs reported in live products.",
+        "Found a crash-recovery bug in a Rust backend service that could leave the API stuck, because its retry logic silently did nothing.",
+        "Ranked top 10 in several public code-review competitions, including #2 and #4."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Timeless NYC",
+      "dates": "May 2024 to Jan 2025",
+      "points": [
+        "Designed and built a high-concurrency multiplayer game platform with timed 30-minute sessions, real-time state updates and automated payouts.",
+        "Developed Rust backend services for transaction validation, state machine transitions and concurrent writes, with 50% higher user engagement during load testing.",
+        "Built REST API integrations for real-time wallet connection monitoring and live transaction status.",
+        "Architected the whole system, from database schema to deployment, for throughput and reliability under concurrent load."
+      ]
+    },
+    {
+      "role": "Software Developer Intern",
+      "company": "Timeless NYC",
+      "dates": "Mar 2024 to May 2024",
+      "points": [
+        "Developed a full-stack web platform joining centralized backend services with decentralized blockchain infrastructure.",
+        "Built backend APIs and transaction workflows for secure asset transfers.",
+        "Integrated decentralized automation and randomness services for secure, deterministic transactions.",
+        "Improved scalability by 30% and cut request latency by 25%."
+      ]
+    },
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "Sky Trade",
+      "dates": "Jan 2024 to Mar 2024",
+      "points": [
+        "Built a distributed identity and registration system using Decentralized Identifiers (DIDs).",
+        "Implemented machine-to-machine communication for real-time geofencing and location tracking from IoT devices.",
+        "Designed a proxy node solution for tracking in network-sparse zones without physical infrastructure.",
+        "Owned full-stack delivery: backend APIs, event processing pipeline and dashboard."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "group": "AI/ML",
+      "items": [
+        {
+          "name": "Audit Agent",
+          "text": "Multi-agent auditor for EVM smart contracts. A planner picks what to check, an analyst hunts for bugs, a gate rejects bad line citations, a sceptical verifier tries to disprove each finding and a person approves the report. Python and LangGraph; public reference version.",
+          "url": "https://github.com/Bizarro0x13/Audit-agent"
+        },
+        {
+          "name": "FundPilot",
+          "text": "AI investment planner, in progress. It asks what you are saving for, what you earn, how much you want to invest and how much risk you can take, then a team of specialized agents suggests SIP options and how to split money between equity and gold."
+        },
+        {
+          "name": "HealthCare",
+          "text": "AI health assistant built at ACM HackCON. It reads lab reports and medical images, uses TensorFlow CNN models to detect cataracts and lung disease, answers questions through a chatbot and maps nearby hospitals. React, Node.js, TensorFlow and MongoDB.",
+          "url": "https://devfolio.co/projects/care-bd47"
+        }
+      ]
+    },
+    {
+      "group": "Full-stack web",
+      "items": [
+        {
+          "name": "LazyCart",
+          "text": "Online store with product browsing, a cart, user accounts, order tracking and Stripe payments. React, Redux and Material UI on the front, Node.js, Express and MongoDB behind it.",
+          "url": "https://github.com/ShivangRawat30/Lazy-Cart"
+        },
+        {
+          "name": "Trilogs",
+          "text": "Social network where people register, publish posts, like and comment, and connect with each other. Built on the MERN stack: MongoDB, Express, React and Node.js, with Redux and Material UI.",
+          "url": "https://github.com/ShivangRawat30/Trilogs"
+        },
+        {
+          "name": "Genius",
+          "text": "AI software as a service for conversation, code, image, video and music generation, with sign-in, a free usage limit and monthly Stripe subscriptions. Next.js 13, TypeScript, Prisma, Clerk, OpenAI and Replicate.",
+          "url": "https://github.com/ShivangRawat30/SaaS-website"
+        }
+      ]
+    },
+    {
+      "group": "Blockchain",
+      "items": [
+        {
+          "name": "Asterium",
+          "text": "Self-running yield vault on BNB Chain. It pools USDT, deploys it to AsterDEX Earn and PancakeSwap liquidity, rebalances during user transactions and scores players in 30-day tournaments. No admin keys or off-chain keepers. Built with Solidity and Foundry.",
+          "url": "https://github.com/ShivangRawat30/Asterium"
+        },
+        {
+          "name": "Stock Prediction",
+          "text": "Two-player price prediction game on Solana. Each player stakes the same SOL and predicts a stock or crypto price; when time runs out, the Pyth oracle price decides who was closer. Funds sit in a program account. Rust program with a Next.js frontend, on Devnet.",
+          "url": "https://github.com/ShivangRawat30/StockPrediction-Solana"
+        },
+        {
+          "name": "PlayToEarn",
+          "text": "Staked multiplayer games on Ethereum. A player creates a game, invites others, and everyone puts up the same stake, records a score and shares the pot with the winners. Solidity and OpenZeppelin contracts with a Next.js and TypeScript app.",
+          "url": "https://github.com/ShivangRawat30/playToEarn"
+        },
+        {
+          "name": "CharityFund",
+          "text": "On-chain fundraising. People publish a cause with a target amount, donors send ETH straight to its owner minus a platform fee, and every supporter is recorded on-chain. Solidity contract with a TypeScript and React app.",
+          "url": "https://github.com/ShivangRawat30/Funds"
+        }
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "name": "Mystic Monorepo",
+      "platform": "Cantina",
+      "high": 7,
+      "medium": 5,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/mystic-monorepo.md"
+    },
+    {
+      "name": "v4Lend",
+      "platform": "Cantina",
+      "high": 3,
+      "medium": 11,
+      "url": "https://cantina.xyz/code/e275368c-547d-4d91-a418-053ad31082a8/overview/leaderboard"
+    },
+    {
+      "name": "Alchemix V3",
+      "platform": "Immunefi",
+      "high": 3,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/AlchemixV3.md"
+    },
+    {
+      "name": "VeChain Stargate",
+      "platform": "Immunefi",
+      "high": 2,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/VeChain.md"
+    },
+    {
+      "name": "Telcoin Network",
+      "platform": "Cantina",
+      "high": 1,
+      "medium": 2,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/telcoin-network.md"
+    },
+    {
+      "name": "Fluid DEX v2",
+      "platform": "Sherlock",
+      "high": 1,
+      "medium": 2,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/Fluid-DEX-v2.md"
+    },
+    {
+      "name": "Nado",
+      "platform": "Bug bounty",
+      "high": 1,
+      "medium": 2,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/BugBounty.md"
+    },
+    {
+      "name": "DODO Cross-Chain DEX",
+      "platform": "Sherlock",
+      "high": 1,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/DODO.md"
+    },
+    {
+      "name": "Primev Validator Registry",
+      "platform": "Cantina",
+      "high": 1,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/primev.md"
+    },
+    {
+      "name": "InfiniFi Protocol",
+      "platform": "Cantina",
+      "high": 1,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/infinifi-protocol.md"
+    },
+    {
+      "name": "Gamma Liquidity Management",
+      "platform": "CodeHawks",
+      "high": 1,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/Liquidity-management.md"
+    },
+    {
+      "name": "SuperEarn",
+      "platform": "Bug bounty",
+      "high": 1,
+      "medium": 0,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/superEarn.md"
+    },
+    {
+      "name": "Depth",
+      "platform": "Shieldify",
+      "high": 0,
+      "medium": 2,
+      "url": "https://github.com/shieldify-security/audits-portfolio/blob/main/reports/DEPTHProtocol-Security-Review.pdf",
+      "low": 1
+    },
+    {
+      "name": "Octant V2 Core",
+      "platform": "Cantina",
+      "high": 0,
+      "medium": 2,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/octant-v2-core.md"
+    },
+    {
+      "name": "Pike Tapio",
+      "platform": "Cantina",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/pike-tapio-monorepo.md"
+    },
+    {
+      "name": "Chainlink Payment Abstraction",
+      "platform": "Code4rena",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/chainlink.md"
+    },
+    {
+      "name": "IQ AI",
+      "platform": "Code4rena",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/IQ-AI.md"
+    },
+    {
+      "name": "Succinct Network",
+      "platform": "Cantina",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/succinct-network.md"
+    },
+    {
+      "name": "Malda",
+      "platform": "Sherlock",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/Malda.md"
+    },
+    {
+      "name": "sBTC",
+      "platform": "Bug bounty",
+      "high": 0,
+      "medium": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13/blob/main/Reports/sBTC.md"
+    },
+    {
+      "name": "Scallop",
+      "platform": "Bug bounty",
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13#-bug-bounty"
+    },
+    {
+      "name": "Haedal",
+      "platform": "Bug bounty",
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "url": "https://github.com/Bizarro0x13/Bizarro0x13#-bug-bounty"
+    }
+  ],
+  "allAudits": "https://github.com/Bizarro0x13",
+  "skills": [
+    {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "Rust", "C++", "C", "Solidity", "CSS"]
+    },
+    {
+      "group": "AI and LLM",
+      "items": ["LangGraph", "LangChain", "Multi-Agent Systems", "RAG", "Vector Embeddings", "MCP", "Prompt Engineering"]
+    },
+    {
+      "group": "Frameworks",
+      "items": ["FastAPI", "React.js", "Next.js", "Node.js", "Express.js", "Tailwind", "REST APIs"]
+    },
+    {
+      "group": "Databases",
+      "items": ["PostgreSQL", "Chroma", "Pinecone", "pgvector", "MongoDB", "SQLite"]
+    },
+    {
+      "group": "Core concepts",
+      "items": ["Data Structures & Algorithms", "Object-Oriented Programming", "Distributed Systems", "Application Security"]
+    }
+  ],
+  "writing": [
+    {
+      "title": "Guide to saving Ethereum smart contract data in MongoDB",
+      "text": "How blockchains keep a secure, transparent ledger, and how to store contract data off-chain.",
+      "url": "https://shivangrawat.hashnode.dev/guide-to-saving-ethereum-smart-contract-data-in-mongodb"
+    },
+    {
+      "title": "What are flash loans in DeFi?",
+      "text": "Uncollateralized loans that are borrowed, used and repaid within a single transaction.",
+      "url": "https://x.com/shivangrawaat/status/1855538258719257009"
+    }
+  ]
+}

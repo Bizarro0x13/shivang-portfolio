@@ -1,0 +1,197 @@
+[
+  {
+    "id": "oxblood",
+    "name": "Oxblood",
+    "mode": "dark",
+    "sample": ["#861a2e", "#cfe6ec"],
+    "page": {
+      "ink": "#1A1013",
+      "surface": "#22161a",
+      "raised": "#2C1C20",
+      "line": "#4a3238",
+      "text": "#F4F1F0",
+      "muted": "#BBA9AC",
+      "accent": "#F06A6F",
+      "on-accent": "#1A1013",
+      "accent-text": "#A9D3DF",
+      "team": "#861A2E",
+      "on-team": "#F4F1F0",
+      "away": "#CFE6EC",
+      "on-away": "#22343C",
+      "plate": "#F4F1F0",
+      "alert": "#ffa3a6",
+      "mark": "#861A2E"
+    },
+    "home": {
+      "shirt": "#861a2e",
+      "trim": "#f4f1f0",
+      "number": "#f4f1f0",
+      "panel": "#4d0c19"
+    },
+    "visitors": {
+      "shirt": "#cfe6ec",
+      "trim": "#22343c",
+      "number": "#22343c",
+      "panel": "#22343c"
+    },
+    "logo": {
+      "ball": "#861a2e",
+      "line": "#fbf8f6",
+      "hole": "#1a1013"
+    },
+    "arena": {
+      "arena": "#1a1013",
+      "ground": "#22161a",
+      "stand": "#2c1c20",
+      "steel": "#4a3238",
+      "wood": [30, 34, 43],
+      "line": "#f4f1f0",
+      "apron": "#2c1c20",
+      "paint": "#44636e",
+      "mark": "#f4f1f0",
+      "pad": "#861a2e",
+      "board": "#2c1c20",
+      "boardText": "#f4f1f0",
+      "boardEdge": "#f06a6f",
+      "you": "#f4f1f0",
+      "high": "#f06a6f",
+      "medium": "#f4f1f0"
+    },
+    "comic": {
+      "shadow": "#2a1258",
+      "glow": "#8fe6f2",
+      "outline": "#12080f"
+    },
+    "crowd": "assets/crowd-oxblood.webp"
+  },
+  {
+    "id": "imperial",
+    "name": "Imperial",
+    "mode": "dark",
+    "sample": ["#A778FF", "#D4AF37"],
+    "page": {
+      "ink": "#0E0B12",
+      "surface": "#15111B",
+      "raised": "#1E1826",
+      "line": "#3A3047",
+      "text": "#F2EDE4",
+      "muted": "#ABA3B8",
+      "accent": "#A778FF",
+      "on-accent": "#0E0B12",
+      "accent-text": "#D4AF37",
+      "team": "#3D1A6E",
+      "on-team": "#F2EDE4",
+      "away": "#D4AF37",
+      "on-away": "#171006",
+      "plate": "#A778FF",
+      "alert": "#ff9a86",
+      "mark": "#0E0B12"
+    },
+    "home": {
+      "shirt": "#0e0b12",
+      "trim": "#D4AF37",
+      "number": "#F2EDE4",
+      "panel": "#3D1A6E"
+    },
+    "visitors": {
+      "shirt": "#D4AF37",
+      "trim": "#171006",
+      "number": "#171006",
+      "panel": "#8C6F1C"
+    },
+    "logo": {
+      "ball": "#A778FF",
+      "line": "#0E0B12",
+      "hole": "#0E0B12"
+    },
+    "arena": {
+      "arena": "#0E0B12",
+      "ground": "#15111B",
+      "stand": "#1E1826",
+      "steel": "#3A3047",
+      "wood": [24, 22, 30],
+      "line": "#F2EDE4",
+      "apron": "#1E1826",
+      "paint": "#3D1A6E",
+      "mark": "#F2EDE4",
+      "pad": "#3D1A6E",
+      "board": "#1E1826",
+      "boardText": "#F2EDE4",
+      "boardEdge": "#A778FF",
+      "you": "#F2EDE4",
+      "high": "#A778FF",
+      "medium": "#F2EDE4"
+    },
+    "comic": {
+      "shadow": "#2a0f5c",
+      "glow": "#c9a6ff",
+      "outline": "#08060a"
+    },
+    "crowd": "assets/crowd-oxblood.webp"
+  },
+  {
+    "id": "daylight",
+    "name": "Daylight",
+    "mode": "light",
+    "sample": ["#0e4a4f", "#c93f27"],
+    "page": {
+      "ink": "#F1F4F0",
+      "surface": "#e8ede7",
+      "raised": "#DFE6DF",
+      "line": "#c3cdc4",
+      "text": "#14211F",
+      "muted": "#4C5B57",
+      "accent": "#B93620",
+      "on-accent": "#ffffff",
+      "accent-text": "#0E4A4F",
+      "team": "#0E4A4F",
+      "on-team": "#F1F4F0",
+      "away": "#C93F27",
+      "on-away": "#ffffff",
+      "plate": "#0E4A4F",
+      "alert": "#B93620",
+      "mark": "#F1F4F0"
+    },
+    "home": {
+      "shirt": "#0e4a4f",
+      "trim": "#f1f4f0",
+      "number": "#ffffff",
+      "panel": "#072c30"
+    },
+    "visitors": {
+      "shirt": "#c93f27",
+      "trim": "#ffffff",
+      "number": "#ffffff",
+      "panel": "#8a2514"
+    },
+    "logo": {
+      "ball": "#0e4a4f",
+      "line": "#ffffff",
+      "hole": "#072c30"
+    },
+    "arena": {
+      "arena": "#8d9a95",
+      "ground": "#7f8b85",
+      "stand": "#a9b4ae",
+      "steel": "#5e6b67",
+      "wood": [38, 31, 65],
+      "line": "#14211f",
+      "apron": "#0e4a4f",
+      "paint": "#9fbcb1",
+      "mark": "#14211f",
+      "pad": "#0e4a4f",
+      "board": "#0e4a4f",
+      "boardText": "#f1f4f0",
+      "boardEdge": "#b93620",
+      "you": "#b93620",
+      "high": "#b93620",
+      "medium": "#0b4f8a"
+    },
+    "comic": {
+      "shadow": "#123a5c",
+      "glow": "#ffb45e",
+      "outline": "#0a1716"
+    },
+    "crowd": "assets/crowd-daylight.webp"
+  }
+]

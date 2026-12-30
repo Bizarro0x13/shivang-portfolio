@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shivang Rawat</title>
+<meta name="claude:search" content="Portfolio of a smart contract security auditor and blockchain developer, presented like the front end of a console basketball game. A title screen leads to a main menu with career, projects, audits, tech stack and contact, in front of a live 3D arena. Play starts a 5v5 or 1v1 basketball game with a choice of difficulty and length, and a music player runs throughout. Also: personal website, interactive resume, sports game menu.">
+<meta name="description" content="Shivang Rawat, aI Security and Agentic Engineer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/loading.css">
+<script>
+/* The saved colours, before anything is drawn */
+try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('hoops-settings')).theme || ''; } catch {}
+</script>
+</head>
+<body>
+<script src="js/start.js"></script>
+<script src="js/loading.js"></script>
+<canvas id="court" role="img" aria-label="A 3D basketball arena"></canvas>
+
+<noscript>
+  <style>body { background: #1A1013; color: #F4F1F0; overflow: auto; }</style>
+  <div class="plain">
+    <h1>Shivang Rawat</h1>
+    <p>AI Security and Agentic Engineer</p>
+    <p><a href="mailto:rawatshivang30@gmail.com">rawatshivang30@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/shivangrawat30/">LinkedIn</a> <a href="https://github.com/ShivangRawat30">GitHub</a> <a href="https://x.com/shivangrawaat">X</a> <a href="https://app.luminpdf.com/viewer/642c3a2a6853c4eac39b25e6">Resume</a></p>
+    <p>The menus and the game need JavaScript.</p>
+  </div>
+</noscript>
+
+<p id="notice" role="status" hidden></p>
+<div id="menu-root"></div>
+<div id="player-root"></div>
+
+<div id="game" hidden>
+  <div class="scoreboard" role="group" aria-label="Score">
+    <span class="team home"><i class="logo" role="img" aria-label=""></i></span><b id="score-home">0</b>
+    <span class="clock"><b id="game-clock">3:00</b><i id="shot-clock">24</i></span>
+    <b id="score-away">0</b><span class="team away"></span>
+  </div>
+  <button id="pause-button" class="button secondary small">Pause</button>
+  <p id="call" aria-live="polite"></p>
+  <div id="meter" hidden><i></i><u></u></div>
+  <div id="you" aria-hidden="true">You</div>
+  <p id="hint"></p>
+  <div id="unlock" hidden><small></small><strong></strong><a target="_blank" rel="noopener">View project</a></div>
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <div class="pads"><button id="pad-switch">Switch</button><button id="pad-pass">Pass</button><button id="pad-shoot">Shoot</button></div>
+  </div>
+</div>
+</body>
+</html>

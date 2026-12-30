@@ -1,0 +1,4 @@
+# Netlify checks the files in data/ before every deploy. A mistake stops the deploy, and the site that is online stays as it is.
+[build]
+  command = "npm run check"
+  publish = "."
