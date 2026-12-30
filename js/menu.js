@@ -133,7 +133,7 @@
       this.cancelIntro(); this.closeOverlay(); this.booted = true;
       const from = this.view, next = this.panels[id];
       if (from === id) { if (id === 'main') this.focusMain(); return; }
-      this.view = id; if (id === 'title') this.titleAt = performance.now();
+      this.view = id; if (id === 'title') this.titleAt = performance.now(); else if (Hoops.entrance) Hoops.entrance.end();
       if (record && !this.travelling) this.record(id);
       this.settle(); this.sync();
       const old = this.shown, order = (v) => (v === 'title' ? 0 : v === 'main' ? 1 : 2), arriving = this.layer.hidden || this.layer.inert;
@@ -221,7 +221,11 @@
     ui(name) { if (typeof this.sound.play === 'function') { try { this.sound.play(`ui-${name}`, 0.4); } catch { /* sound is optional */ } } }
     wake() { if (typeof this.sound.unlock === 'function') { try { this.sound.unlock(); } catch { /* sound is optional */ } } }
 
-    begin() { if (this.view !== 'title') return; this.ui('start'); this.main(); }
+    begin() {
+      if (this.view !== 'title') return;
+      if (Hoops.entrance && Hoops.entrance.press(() => this.main())) return; // the first time, the logo fills first
+      this.ui('start'); this.main();
+    }
     select(id) { this.ui('select'); this.open(id); }
     back() {
       if (this.view === 'title') return;
@@ -346,7 +350,7 @@
         h('i.logo', { 'data-in': '', 'aria-hidden': 'true' }),
         h('h1', {}, name.split(' ').flatMap((word, i) => [i ? ' ' : '', h('span', { 'data-in': '' }, word)])),
         h('p.role', { 'data-in': '' }, role),
-        button('prompt', { 'data-in': '', 'data-entry': '' }, touch ? 'Tap or swipe' : 'Press any key or scroll'));
+        button('prompt', { 'data-in': '', 'data-entry': '' }, touch ? 'Tap to enter' : 'Click or press any key'));
     }
 
     buildMain() {

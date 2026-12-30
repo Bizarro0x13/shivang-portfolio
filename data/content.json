@@ -10,10 +10,10 @@
     { "name": "Resume", "url": "https://app.luminpdf.com/viewer/642c3a2a6853c4eac39b25e6" }
   ],
   "menu": [
-    { "id": "play", "label": "Play", "text": "Every basket you score brings up a project." },
     { "id": "career", "label": "My Career", "text": "From internships to independent security audits." },
     { "id": "projects", "label": "Projects", "text": "AI/ML, full-stack web and blockchain builds." },
     { "id": "audits", "label": "Bounties", "text": "" },
+    { "id": "play", "label": "Play", "text": "Every basket you score brings up a project." },
     { "id": "stack", "label": "Tech Stack", "text": "Languages, frameworks and tools I work with." },
     { "id": "contact", "label": "Contact", "text": "Email, profiles, writing and a message form." }
   ],

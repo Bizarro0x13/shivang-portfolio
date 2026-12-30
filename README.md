@@ -1,13 +1,13 @@
 # Shivang Rawat: portfolio
 
-A portfolio that plays like a console basketball game: a loading screen with music, a title screen, a menu with your career, projects, audits, tech stack and contact details, and a real 5v5 or 1v1 match in 3D.
+A portfolio that plays like a console basketball game: a title screen with music, a menu with your career, projects, audits, tech stack and contact details, and a real 5v5 or 1v1 match in 3D.
 
 **You change the site by editing the files in the `data` folder.** You never need to touch the code for that.
 
 - [Run it on your computer](#run-it-on-your-computer)
 - [Change what the site says](#change-what-the-site-says)
 - [Change the game](#change-the-game)
-- [Change songs and loading pictures](#change-songs-and-loading-pictures)
+- [Change songs](#change-songs)
 - [Change colours](#change-colours)
 - [Put it online](#put-it-online)
 - [When something goes wrong](#when-something-goes-wrong)
@@ -46,7 +46,7 @@ Any text editor works. [VS Code](https://code.visualstudio.com) is free and unde
 | --- | --- |
 | `data/content.json` | Your name, role, links, jobs, projects, audits, skills and articles |
 | `data/game.json` | Player names and numbers, team names, text on the court, default match settings |
-| `data/media.json` | Songs, volume and the loading screen |
+| `data/media.json` | Songs, volume and the title screen song |
 | `data/colours.json` | The colour schemes |
 
 ### Four rules for these files
@@ -127,7 +127,7 @@ In `data/game.json`:
 | `home`, `visitors` | `name` is shown when a match starts (`YOU` and `AWAY`), `short` is for the scoreboard |
 | `players` | Five on each side. The name goes on the back of the jersey, the number on both sides. **The first home player is you.** Names of up to 9 letters look best |
 
-## Change songs and loading pictures
+## Change songs
 
 ### Songs
 
@@ -142,25 +142,12 @@ In `data/game.json`:
 
 Songs play in a random order. To remove one, delete its line. `volume` is the starting volume, from 0 to 100.
 
-### Loading screen
+### Title screen
 
 | Part | What it does |
 | --- | --- |
-| `seconds` | How long the logo takes to fill before "Press any key or scroll" appears |
-| `secondsPerPicture` | How long each picture stays |
-| `song` | The song that plays there. Use `""` for none |
-| `pictures` | One or more pictures, shown in this order. Each visit starts with a different one |
-
-Copy new pictures into `assets/loading` and add a line. `.webp` and `.jpg` files about 1600 pixels wide are a good size.
-
-```json
-{ "file": "assets/loading/new.webp", "layout": "fill", "focus": "50% 30%" }
-```
-
-- `layout`: `"fill"` covers the screen and suits photos and tall pictures. `"whole"` shows the complete picture in the middle. `"corner"` shows the complete picture from the bottom left.
-- `focus` (with `fill`): the part that must stay visible, from left to right and from top to bottom.
-- `background` (with `whole` and `corner`): the colour around the picture. Use the picture's own background colour.
-- `logo`: colour of the large logo behind the picture. It only shows if the picture has a transparent background. Leave it out for none.
+| `seconds` | How long the logo takes to fill on the first visit, before the menu can open |
+| `song` | The song that plays on the title screen. Use `""` for none |
 
 ## Change colours
 
@@ -181,7 +168,7 @@ Keep a strong difference between text and background so that everything stays ea
 
 ## Put it online
 
-> **Before you make the site public:** the songs and the loading pictures belong to other people. Ask for permission and give credit, or replace them with ones you may use. Everything in `assets` can be downloaded by anyone who visits, and by anyone who can see the repository.
+> **Before you make the site public:** the songs and pictures belong to other people. Ask for permission and give credit, or replace them with ones you may use. Everything in `assets` can be downloaded by anyone who visits, and by anyone who can see the repository.
 
 The site is a plain folder, so any web host works.
 
@@ -211,7 +198,7 @@ Plain JavaScript and CSS, with no build step. three.js is included in `vendor`.
 | --- | --- |
 | `js/start.js` | Reads `data/`, then runs the other scripts in order |
 | `js/data.js` | Hands the data to the rest of the code |
-| `js/loading.js`, `css/loading.css` | Loading screen |
+| `js/loading.js`, `css/loading.css` | The cover while loading, and the way in from the title |
 | `js/menu.js`, `css/menu.css` | Title, menu, all screens, pause and result |
 | `js/audio.js`, `js/player.js`, `css/player.css` | Sound and the music player |
 | `js/main.js`, `css/game.css` | Connects everything: match camera, score, controls |

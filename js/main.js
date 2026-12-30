@@ -34,9 +34,10 @@
   });
 
   world = createWorld();
-  Hoops.loading.then((pressed) => { // the menu and its music come in as the loading screen leaves
-    if (pressed) sound.unlock();
-    menu.start(); sound.apply();
+  Hoops.loading.then(() => { // the menu comes in as the cover leaves
+    menu.start();
+    if (menu.view === 'title' && Hoops.entrance) Hoops.entrance.open(sound, menu.panels.title);
+    sound.apply();
   });
   requestAnimationFrame(() => requestAnimationFrame(() => { Hoops.loaded(); sound.prepare(); })); // the arena has been drawn once
 
@@ -315,7 +316,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); pause(); } else start(); });
     settings.on('quality', applyQuality);
     settings.on('motion', (on) => { if (game.state !== 'menu') return; if (on) { stage.set(menu.view === 'main' ? 'play' : menu.view); start(); } else { stop(); still(); } });
-    applyQuality(); step(0, 0); draw(); Hoops.loading.then(() => start()); // one picture now, so everything is prepared before the loading screen leaves
+    applyQuality(); step(0, 0); draw(); Hoops.loading.then(() => start()); // one picture now, so everything is prepared before the cover leaves
     if (document.fonts) document.fonts.load('700 60px "Barlow Condensed"').then(() => { arena.redrawText(); figures.forEach((f) => f.kit.redraw()); redraw(); }).catch(() => {});
 
     const api = { view, highlight, play: () => { play(); placeMeterBand(); }, resume, quit, stage };

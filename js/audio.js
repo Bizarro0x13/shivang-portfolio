@@ -52,7 +52,7 @@
     get current() { return this.tracks[this.index]; }
     /** 'ready' before the first gesture, then 'playing' | 'paused' | 'loading' | 'error'. */
     get status() {
-      if (!this.unlocked || this.blocked) return 'ready';
+      if (!this.unlocked || this.blocked || this.held) return 'ready';
       if (!this.settings.music || document.hidden) return 'paused';
       if (this.current.failed) return 'error';
       return this.loaded === this.current && !this.music.paused && this.music.readyState > 2 ? 'playing' : 'loading';
@@ -73,6 +73,13 @@
       this.unlock();
     }
     restart() { this.music.currentTime = 0; this.sync(); }
+
+    /** While `held`, the title song has the floor. */
+    /** Call during a press: some phones only let a song start later if it was first started by one. */
+    prime() {
+      const el = this.music; if (!this.held || !this.loaded) return;
+      el.muted = true; el.play().then(() => { if (this.held) el.pause(); el.muted = false; }, () => { el.muted = false; });
+    }
 
     /** Moves to the nearest song that works. With a single one it starts over. */
     step(direction) {
@@ -101,7 +108,7 @@
     /** Brings the audio element in line with the chosen song and settings. A newer call replaces an unfinished one. */
     async sync() {
       const turn = ++this.turn, el = this.music, track = this.current;
-      const wanted = this.unlocked && this.settings.music && !document.hidden && !track.failed;
+      const wanted = this.unlocked && !this.held && this.settings.music && !document.hidden && !track.failed;
       if (!wanted || this.loaded !== track) {
         if (!el.paused) { await this.fade(0, document.hidden ? 0 : 130); if (turn !== this.turn) return; el.pause(); }
         if (!wanted) { this.emit('state'); return; }

@@ -97,7 +97,7 @@
         p.lookAt = { x: HX - 4, z: 0 };
       });
       if (this.name === 'chart') return this.updateChart(dt);
-      if (this.wanted !== null && this.name === 'racks' && (this.step === 'walk' || this.step === 'ready')) { this.item = this.wanted; this.wanted = null; this.go('walk'); }
+      if (this.wanted !== null && this.name === 'racks' && (this.step === 'walk' || this.step === 'ready')) { if (this.wanted !== this.item) this.switchTo(this.wanted); this.wanted = null; }
       this[{ racks: 'updateRacks', dunk: 'updateDunk' }[this.name]]();
       if (this.step === 'wait' && (e.ball.done || this.time > 5)) { e.ball.done = false; this.go('rest'); }
       if (this.step === 'rest' && this.name === 'dunk') { if (this.time > (this.wanted !== null ? 0.5 : 1.1)) this.go('cut'); }
@@ -110,8 +110,17 @@
 
     go(step) { this.step = step; this.time = 0; }
 
+    /** Another item was picked before this one was shot: put down what belonged to it, or he runs on still reaching or holding. */
+    switchTo(item) {
+      const e = this.engine, p = this.star;
+      p.reachFor = null; if (e.ball.owner === p) e.looseBall(0, 0, 0);
+      this.rackBalls.forEach((b) => (b.visible = true));
+      this.item = item; this.go('walk');
+    }
+
     updateRacks() {
-      const e = this.engine, p = this.star, project = this.projects[this.item], at = rackSpot(project.rack); p.lookAt = e.hoop(0);
+      const e = this.engine, p = this.star, project = this.projects[this.item], at = rackSpot(project.rack);
+      p.lookAt = this.step === 'walk' ? null : e.hoop(0); // on the move he faces where he is going, without twisting back to the basket
       if (this.step === 'walk' && p.steer(at, 5)) {
         const from = this.rackBalls[this.item]; from.getWorldPosition(this.point || (this.point = new THREE.Vector3()));
         if (!p.reachFor) { this.time = 0; p.reachFor = { x: this.point.x, y: this.point.y + 0.1, z: this.point.z }; }

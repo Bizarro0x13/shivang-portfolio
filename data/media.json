@@ -11,13 +11,6 @@
   ],
   "loading": {
     "seconds": 3,
-    "secondsPerPicture": 1.9,
-    "song": "assets/loading/song.mp3",
-    "pictures": [
-      { "file": "assets/loading/art-2.webp", "layout": "whole", "background": "#30C4AD", "logo": "#28B39D" },
-      { "file": "assets/loading/art-1.webp", "layout": "fill", "focus": "45% 53%" },
-      { "file": "assets/loading/art-3.webp", "layout": "corner", "background": "#00BDBF", "logo": "#00ACAE" },
-      { "file": "assets/loading/art-4.webp", "layout": "fill", "focus": "45% 12%" }
-    ]
+    "song": "assets/loading/song.mp3"
   }
 }

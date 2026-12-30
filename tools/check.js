@@ -79,14 +79,8 @@ function check() {
   if (!(media.volume >= 0 && media.volume <= 100)) wrong('media', 'volume', 'needs a number from 0 to 100.');
   list('media', 'songs', media.songs).forEach((s, i) => asset('media', `songs ${i + 1}`, s));
   const loading = media.loading || {}; if (loading.song) asset('media', 'loading, song', loading.song);
-  for (const key of ['seconds', 'secondsPerPicture']) if (!(loading[key] >= 1)) wrong('media', `loading, ${key}`, 'needs a number of 1 or more.');
-  const pictures = list('media', 'loading, pictures', loading.pictures); if (!pictures.length) notes.push('The loading screen has no pictures.');
-  pictures.forEach((p, i) => {
-    const where = `loading, picture ${i + 1}`; asset('media', `${where}, file`, p.file); oneOf('media', `${where}, layout`, p.layout, ['fill', 'whole', 'corner']);
-    if (p.layout !== 'fill') colour('media', `${where}, background`, p.background); if (p.logo) colour('media', `${where}, logo`, p.logo);
-    if (p.focus && !/^\d+% \d+%$/.test(p.focus)) wrong('media', `${where}, focus`, 'needs to look like "50% 30%".');
-  });
-  for (const file of [...(media.songs || []), ...pictures.map((p) => p.file)]) if (typeof file === 'string' && exact(file) && fs.statSync(at(file)).size > 12e6) notes.push(`${file} is larger than 12 MB and will load slowly.`);
+  if (!(loading.seconds >= 1)) wrong('media', 'loading, seconds', 'needs a number of 1 or more.');
+  for (const file of [...(media.songs || [])]) if (typeof file === 'string' && exact(file) && fs.statSync(at(file)).size > 12e6) notes.push(`${file} is larger than 12 MB and will load slowly.`);
 
   if (!errors.length) updatePage(content);
   return { errors, notes };
