@@ -24,7 +24,7 @@
       "dates": "Jan 2025 to now",
       "points": [
         "Used a multi-agent AI workflow to find 60+ confirmed security bugs in decentralized financial systems, protecting $100M+ in user funds.",
-        "Earned $20k+ in bug bounties for bugs reported in live products.",
+        "Earned USDC in bug bounties for bugs reported in live products.",
         "Found a crash-recovery bug in a Rust backend service that could leave the API stuck, because its retry logic silently did nothing.",
         "Ranked top 10 in several public code-review competitions, including #2 and #4."
       ]
